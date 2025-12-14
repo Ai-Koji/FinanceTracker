@@ -6,7 +6,469 @@
         xmlns:local="clr-namespace:FinanceCalculator"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
 
+
+    <Window.Resources>
+        <!-- Стили для прогресс-бара -->
+        <Style x:Key="ProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Foreground">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#4CAF50" Offset="0"/>
+                        <GradientStop Color="#8BC34A" Offset="0.5"/>
+                        <GradientStop Color="#4CAF50" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль для карточек целей -->
+        <Style x:Key="GoalCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="8" 
+                                      ShadowDepth="2" 
+                                      Opacity="0.2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Стиль для кнопок -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="#2196F3" Padding="20">
+            <StackPanel>
+                <TextBlock Text="💰 Финансовые цели" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+                <TextBlock Text="Планируйте и отслеживайте прогресс по достижению ваших финансовых целей" 
+                           FontSize="14" 
+                           Foreground="#E3F2FD"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Основное содержимое -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="350"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель: Панель управления -->
+            <Border Grid.Column="0" 
+                    Background="#F5F5F5" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="0,0,1,0">
+                <StackPanel Margin="15">
+                    <Button Content="➕ Добавить цель" 
+                            Style="{StaticResource ActionButtonStyle}"
+                            Height="45"
+                            FontSize="16"
+                            FontWeight="SemiBold"/>
+
+                    <Separator Margin="0,20,0,10"/>
+
+                    <TextBlock Text="СОРТИРОВКА" 
+                               FontWeight="Bold" 
+                               Foreground="#666"
+                               Margin="0,0,0,5"/>
+
+                    <ComboBox Margin="0,0,0,15" SelectedIndex="0">
+                        <ComboBoxItem Content="По статусу"/>
+                        <ComboBoxItem Content="По дате"/>
+                        <ComboBoxItem Content="По сумме"/>
+                    </ComboBox>
+
+                    <TextBlock Text="ФИЛЬТРАЦИЯ" 
+                               FontWeight="Bold" 
+                               Foreground="#666"
+                               Margin="0,0,0,5"/>
+
+                    <CheckBox Content="Только цели с дедлайном" 
+                              Margin="0,5"/>
+                    <CheckBox Content="Только активные цели" 
+                              Margin="0,5"/>
+                    <CheckBox Content="Срочные цели (близкие к дедлайну)" 
+                              Margin="0,5"
+                              IsChecked="True"/>
+
+                    <Separator Margin="0,20,0,10"/>
+
+                    <TextBlock Text="СТАТИСТИКА" 
+                               FontWeight="Bold" 
+                               Foreground="#666"
+                               Margin="0,0,0,5"/>
+
+                    <Border Background="White" 
+                            Padding="10" 
+                            CornerRadius="8" 
+                            Margin="0,5">
+                        <StackPanel>
+                            <TextBlock Text="Всего целей:" 
+                                       Foreground="#666"/>
+                            <TextBlock Text="5" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" 
+                            Padding="10" 
+                            CornerRadius="8" 
+                            Margin="0,5">
+                        <StackPanel>
+                            <TextBlock Text="Выполнено:" 
+                                       Foreground="#666"/>
+                            <TextBlock Text="2" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Foreground="#4CAF50"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Центральная панель: Список целей -->
+            <ScrollViewer Grid.Column="1" 
+                          VerticalScrollBarVisibility="Auto"
+                          Padding="20">
+                <StackPanel>
+                    <!-- Заголовок -->
+                    <TextBlock Text="Мои финансовые цели" 
+                               FontSize="20" 
+                               FontWeight="Bold"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Карточки целей -->
+                    <!-- Пример цели 1 -->
+                    <Border Style="{StaticResource GoalCardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" 
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="🚗 Покупка автомобиля" 
+                                               FontSize="18" 
+                                               FontWeight="SemiBold"/>
+                                    <Border Background="#4CAF50" 
+                                            CornerRadius="10" 
+                                            Padding="8,2" 
+                                            Margin="10,0,0,0">
+                                        <TextBlock Text="30% достигнуто" 
+                                                   Foreground="White" 
+                                                   FontSize="12"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" 
+                                            Margin="0,10,0,5">
+                                    <TextBlock Text="Цель:" 
+                                               Foreground="#666"/>
+                                    <TextBlock Text=" 1 500 000 ₽" 
+                                               FontWeight="Bold"
+                                               Margin="5,0,0,0"/>
+                                    <TextBlock Text=" | Накоплено:" 
+                                               Foreground="#666"
+                                               Margin="10,0,0,0"/>
+                                    <TextBlock Text=" 450 000 ₽" 
+                                               FontWeight="Bold"
+                                               Margin="5,0,0,0"/>
+                                </StackPanel>
+
+                                <ProgressBar Value="30" 
+                                             Maximum="100" 
+                                             Style="{StaticResource ProgressBarStyle}"
+                                             Margin="0,5"/>
+
+                                <StackPanel Orientation="Horizontal" 
+                                            Margin="0,10,0,0">
+                                    <TextBlock Text="📅 Дедлайн:" 
+                                               Foreground="#666"/>
+                                    <TextBlock Text=" 15.12.2024" 
+                                               Margin="5,0,0,0"/>
+                                    <TextBlock Text=" (осталось 90 дней)" 
+                                               Foreground="#FF9800"
+                                               Margin="5,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" 
+                                        HorizontalAlignment="Right" 
+                                        VerticalAlignment="Center">
+                                <Button Content="✏️ Обновить" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Width="120"/>
+                                <Button Content="📊 Детали" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Background="#9C27B0"
+                                        Width="120"
+                                        Margin="0,5,0,0">
+                                    <Button.Triggers>
+                                        <EventTrigger RoutedEvent="Button.Click">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <ColorAnimation Storyboard.TargetProperty="Background.Color" 
+                                                                    To="#7B1FA2" 
+                                                                    Duration="0:0:0.2" 
+                                                                    AutoReverse="True"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Пример цели 2 -->
+                    <Border Style="{StaticResource GoalCardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <StackPanel Orientation="Horizontal" 
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="🏝️ Отпуск на Бали" 
+                                               FontSize="18" 
+                                               FontWeight="SemiBold"/>
+                                    <Border Background="#FF9800" 
+                                            CornerRadius="10" 
+                                            Padding="8,2" 
+                                            Margin="10,0,0,0">
+                                        <TextBlock Text="60% достигнуто" 
+                                                   Foreground="White" 
+                                                   FontSize="12"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" 
+                                            Margin="0,10,0,5">
+                                    <TextBlock Text="Цель:" 
+                                               Foreground="#666"/>
+                                    <TextBlock Text=" 350 000 ₽" 
+                                               FontWeight="Bold"
+                                               Margin="5,0,0,0"/>
+                                    <TextBlock Text=" | Накоплено:" 
+                                               Foreground="#666"
+                                               Margin="10,0,0,0"/>
+                                    <TextBlock Text=" 210 000 ₽" 
+                                               FontWeight="Bold"
+                                               Margin="5,0,0,0"/>
+                                </StackPanel>
+
+                                <ProgressBar Value="60" 
+                                             Maximum="100" 
+                                             Style="{StaticResource ProgressBarStyle}"
+                                             Margin="0,5"/>
+
+                                <StackPanel Orientation="Horizontal" 
+                                            Margin="0,10,0,0">
+                                    <TextBlock Text="📅 Дедлайн:" 
+                                               Foreground="#666"/>
+                                    <TextBlock Text=" 01.08.2024" 
+                                               Margin="5,0,0,0"/>
+                                    <TextBlock Text=" (осталось 45 дней)" 
+                                               Foreground="#F44336"
+                                               Margin="5,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" 
+                                        HorizontalAlignment="Right" 
+                                        VerticalAlignment="Center">
+                                <Button Content="✏️ Обновить" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Width="120"/>
+                                <Button Content="📊 Детали" 
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        Background="#9C27B0"
+                                        Width="120"
+                                        Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Пустое состояние -->
+                    <!-- Раскомментировать, если нет целей -->
+                    <!--
+                    <Border Style="{StaticResource GoalCardStyle}" 
+                            Background="#F9F9F9">
+                        <StackPanel HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center" 
+                                    Margin="40">
+                            <TextBlock Text="🎯" 
+                                       FontSize="48" 
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="У вас пока нет финансовых целей" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Margin="0,10"/>
+                            <TextBlock Text="Добавьте свою первую цель, нажав кнопку 'Добавить цель'" 
+                                       Foreground="#666" 
+                                       TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    -->
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Правая панель: Детали и графики -->
+            <Border Grid.Column="2" 
+                    Background="White" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="📈 Детали цели" 
+                                   FontSize="18" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,20"/>
+
+                        <!-- График прогресса -->
+                        <Border BorderBrush="#E0E0E0" 
+                                BorderThickness="1" 
+                                CornerRadius="8" 
+                                Padding="15"
+                                Margin="0,0,0,20">
+                            <StackPanel>
+                                <TextBlock Text="Прогресс накоплений" 
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,10"/>
+                                <Grid Height="200">
+                                    <!-- Здесь будет график -->
+                                    <Rectangle Fill="#F5F5F5" 
+                                               RadiusX="8" 
+                                               RadiusY="8"/>
+                                    <TextBlock Text="График будет здесь" 
+                                               HorizontalAlignment="Center" 
+                                               VerticalAlignment="Center" 
+                                               Foreground="#999"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Детали цели -->
+                        <Border BorderBrush="#E0E0E0" 
+                                BorderThickness="1" 
+                                CornerRadius="8" 
+                                Padding="15">
+                            <StackPanel>
+                                <TextBlock Text="Детали цели" 
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,5">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="Название:" 
+                                               Foreground="#666"
+                                               Grid.Row="0" Grid.Column="0"/>
+                                    <TextBlock Text="Покупка автомобиля" 
+                                               FontWeight="SemiBold"
+                                               Grid.Row="0" Grid.Column="1"
+                                               Margin="10,0,0,0"/>
+
+                                    <TextBlock Text="Общая сумма:" 
+                                               Foreground="#666"
+                                               Grid.Row="1" Grid.Column="0"
+                                               Margin="0,10,0,0"/>
+                                    <TextBlock Text="1 500 000 ₽" 
+                                               FontWeight="SemiBold"
+                                               Grid.Row="1" Grid.Column="1"
+                                               Margin="10,10,0,0"/>
+
+                                    <TextBlock Text="Накоплено:" 
+                                               Foreground="#666"
+                                               Grid.Row="2" Grid.Column="0"
+                                               Margin="0,10,0,0"/>
+                                    <TextBlock Text="450 000 ₽" 
+                                               FontWeight="SemiBold"
+                                               Grid.Row="2" Grid.Column="1"
+                                               Margin="10,10,0,0"/>
+
+                                    <TextBlock Text="Осталось:" 
+                                               Foreground="#666"
+                                               Grid.Row="3" Grid.Column="0"
+                                               Margin="0,10,0,0"/>
+                                    <TextBlock Text="1 050 000 ₽" 
+                                               FontWeight="SemiBold"
+                                               Foreground="#F44336"
+                                               Grid.Row="3" Grid.Column="1"
+                                               Margin="10,10,0,0"/>
+                                </Grid>
+
+                                <Separator Margin="0,15"/>
+
+                                <!-- Форма обновления прогресса -->
+                                <TextBlock Text="Обновить прогресс" 
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,10"/>
+
+                                <StackPanel>
+                                    <TextBlock Text="Текущая сумма:" 
+                                               Margin="0,0,0,5"/>
+                                    <TextBox Text="450 000" 
+                                             Padding="10"
+                                             FontSize="14"/>
+                                    <Button Content="💾 Сохранить изменения" 
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            Margin="0,10,0,0"
+                                            Height="40"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
