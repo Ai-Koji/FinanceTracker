@@ -22,7 +22,14 @@ namespace FinanceCalculator
             InitializeComponent();
             Database = new PostgresContext();
 
-            renderGoal(Database.Goals.ToArray()[1]);
+            renderGoalList();
+        }
+        public void renderGoalList()
+        {
+            foreach (var el in Database.Goals.ToArray())
+            {
+                renderGoal(el);
+            }
         }
 
         public void renderGoal(Goal render_element)
