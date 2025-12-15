@@ -140,7 +140,7 @@ namespace FinanceCalculator {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/FinanceCalculator;component/addgoaldialog.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/FinanceCalculator;V1.0.0.0;component/addgoaldialog.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\AddGoalDialog.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
