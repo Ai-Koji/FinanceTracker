@@ -53,8 +53,8 @@ namespace FinanceCalculator
             }
             if (sortByDate)
             {
-                query = query.OrderBy(g => g.Deadline.HasValue ? 0 : 1) // Сначала с дедлайном
-                             .ThenBy(g => g.Deadline ?? DateOnly.MaxValue); // Потом по дате
+                query = query.OrderBy(g => g.Deadline.HasValue ? 0 : 1) 
+                             .ThenBy(g => g.Deadline ?? DateOnly.MaxValue);
             }
             else if (sortByPrice)
             {
@@ -62,7 +62,6 @@ namespace FinanceCalculator
             }
             else
             {
-                // Сортировка по умолчанию (например, по ID или имени)
                 query = query.OrderBy(g => g.Id);
             }
 
@@ -113,7 +112,7 @@ namespace FinanceCalculator
             {
                 Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(76, 175, 80)),
                 CornerRadius = new CornerRadius(10),
-                Padding = new Thickness(8, 2, 8, 2), // Исправлено: добавлены все параметры
+                Padding = new Thickness(8, 2, 8, 2),
                 Margin = new Thickness(10, 0, 0, 0)
             };
 
@@ -238,7 +237,12 @@ namespace FinanceCalculator
         }
         private void ChooseGoal(int goalId)
         {
-            MessageBox.Show($"Редактируем цель ID: {goalId}");
+            var res = Database.Goals.Where(g => g.Id == goalId).ToArray()[0];
+
+            GoalName.Text = res.Name;
+            GoalPrice.Text = res.TargetSum.ToString();
+            GoalSumNow.Text = res.SumNow.ToString();
+            GoalNeed.Text = (res.TargetSum - res.SumNow).ToString();
         }
 
         private void NewGoal_Click(object sender, RoutedEventArgs e)
@@ -269,6 +273,11 @@ namespace FinanceCalculator
                 sortByDate = true;
             if (! (Database is null))
                 renderGoalList();
+        }
+
+        private void SaveChange_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

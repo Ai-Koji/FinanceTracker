@@ -244,25 +244,26 @@
                                     <TextBlock Text="Название:" 
                                                Foreground="#666"
                                                Grid.Row="0" Grid.Column="0"/>
-                                    <TextBlock Text="Покупка автомобиля" 
-                                               FontWeight="SemiBold"
+                                    <TextBlock FontWeight="SemiBold"
                                                Grid.Row="0" Grid.Column="1"
-                                               Margin="10,0,0,0"/>
+                                               Margin="10,0,0,0"
+                                               Name="GoalName"/>
 
                                     <TextBlock Text="Общая сумма:" 
                                                Foreground="#666"
                                                Grid.Row="1" Grid.Column="0"
                                                Margin="0,10,0,0"/>
-                                    <TextBlock Text="1 500 000 ₽" 
+                                    <TextBlock 
                                                FontWeight="SemiBold"
                                                Grid.Row="1" Grid.Column="1"
-                                               Margin="10,10,0,0"/>
+                                               Margin="10,10,0,0"
+                                               Name="GoalPrice"/>
 
                                     <TextBlock Text="Накоплено:" 
                                                Foreground="#666"
                                                Grid.Row="2" Grid.Column="0"
                                                Margin="0,10,0,0"/>
-                                    <TextBlock Text="450 000 ₽" 
+                                    <TextBlock Name="GoalSumNow"
                                                FontWeight="SemiBold"
                                                Grid.Row="2" Grid.Column="1"
                                                Margin="10,10,0,0"/>
@@ -271,7 +272,7 @@
                                                Foreground="#666"
                                                Grid.Row="3" Grid.Column="0"
                                                Margin="0,10,0,0"/>
-                                    <TextBlock Text="1 050 000 ₽" 
+                                    <TextBlock Name="GoalNeed"
                                                FontWeight="SemiBold"
                                                Foreground="#F44336"
                                                Grid.Row="3" Grid.Column="1"
@@ -288,13 +289,17 @@
                                 <StackPanel>
                                     <TextBlock Text="Текущая сумма:" 
                                                Margin="0,0,0,5"/>
-                                    <TextBox Text="450 000" 
+                                    <TextBox Name="NewSumNow"
+                                             Text="450 000" 
                                              Padding="10"
                                              FontSize="14"/>
-                                    <Button Content="💾 Сохранить изменения" 
+                                    <Button 
+                                        Name="SaveChange"
+                                        Content="Сохранить изменения" 
                                             Style="{StaticResource ActionButtonStyle}"
                                             Margin="0,10,0,0"
-                                            Height="40"/>
+                                            Height="40"
+                                        Click="SaveChange_Click"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>

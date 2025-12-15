@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FinanceCalculator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+63ebdeb7539bf163046e3a9f8f637f977f258b6f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fe3a07fbd19ed6702837e3f2fa40cf3aeda88768")]
 [assembly: System.Reflection.AssemblyProductAttribute("FinanceCalculator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FinanceCalculator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
