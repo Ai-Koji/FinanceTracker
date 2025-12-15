@@ -123,13 +123,14 @@
                                Foreground="#666"
                                Margin="0,0,0,5"/>
 
-                    <CheckBox Content="Только цели с дедлайном" 
-                              Margin="0,5"/>
-                    <CheckBox Content="Только активные цели" 
-                              Margin="0,5"/>
-                    <CheckBox Content="Срочные цели (близкие к дедлайну)" 
+                    <CheckBox Name="onlyDeadlineGoal"
+                              Content="Только цели с дедлайном" 
                               Margin="0,5"
-                              IsChecked="True"/>
+                              Click="onlyDeadlineGoal_Click"/>
+                    <CheckBox Name="onlySoonGoal"
+                              Content="Срочные цели (близкие к дедлайну)" 
+                              Margin="0,5"
+                              Click="onlySoonGoal_Click"/>
 
                     <Separator Margin="0,20,0,10"/>
 

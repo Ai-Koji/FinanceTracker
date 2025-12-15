@@ -17,6 +17,9 @@ namespace FinanceCalculator
     {
         private PostgresContext Database;
 
+        private bool onlyDeadline = false;
+        private bool onlySoon = false;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -25,9 +28,28 @@ namespace FinanceCalculator
             renderGoalList();
             renderStatistic();
         }
+
         public void renderGoalList()
         {
-            foreach (var el in Database.Goals.ToArray())
+            GoalsContainer.Children.Clear();
+            var query = Database.Goals.AsQueryable();
+
+            if (onlyDeadline)
+            {
+                query = query.Where(g => g.Deadline.HasValue);
+            }
+
+            if (onlySoon)
+            {
+                var today = DateTime.Today;
+                var soonDate = today.AddDays(30);
+
+                query = query.Where(g => g.Deadline.HasValue &&
+                                        g.Deadline.Value.ToDateTime(TimeOnly.MinValue) <= soonDate &&
+                                        g.Deadline.Value.ToDateTime(TimeOnly.MinValue) >= today);
+            }
+
+            foreach (var el in query.ToArray())
             {
                 renderGoal(el);
             }
@@ -37,9 +59,7 @@ namespace FinanceCalculator
         {
             decimal progressPercent = 0;
             if (render_element.TargetSum > 0)
-            {
                 progressPercent = (render_element.SumNow / render_element.TargetSum) * 100;
-            }
 
             int daysLeft = 0;
             if (render_element.Deadline.HasValue)
@@ -208,6 +228,17 @@ namespace FinanceCalculator
         {
             AddGoalDialog win = new AddGoalDialog();
             win.Show();
+        }
+
+        private void onlyDeadlineGoal_Click(object sender, RoutedEventArgs e)
+        {
+            onlyDeadline = (bool)onlyDeadlineGoal.IsChecked;
+            renderGoalList();
+        }
+        private void onlySoonGoal_Click(object sender, RoutedEventArgs e)
+        {
+            onlySoon = (bool)onlySoonGoal.IsChecked;
+            renderGoalList();
         }
     }
 }
