@@ -23,6 +23,7 @@ namespace FinanceCalculator
             Database = new PostgresContext();
 
             renderGoalList();
+            renderStatistic();
         }
         public void renderGoalList()
         {
@@ -34,14 +35,12 @@ namespace FinanceCalculator
 
         public void renderGoal(Goal render_element)
         {
-            // Рассчитываем прогресс в процентах
             decimal progressPercent = 0;
             if (render_element.TargetSum > 0)
             {
                 progressPercent = (render_element.SumNow / render_element.TargetSum) * 100;
             }
 
-            // Рассчитываем оставшиеся дни (исправлено для DateOnly?)
             int daysLeft = 0;
             if (render_element.Deadline.HasValue)
             {
@@ -50,7 +49,6 @@ namespace FinanceCalculator
                 daysLeft = (deadlineDateTime - DateTime.Today).Days;
             }
 
-            // Создаем карточку цели
             Border goalCard = new Border();
             goalCard.Style = (Style)FindResource("GoalCardStyle");
 
@@ -58,11 +56,9 @@ namespace FinanceCalculator
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            // Левый контейнер
             StackPanel leftPanel = new StackPanel();
             Grid.SetColumn(leftPanel, 0);
 
-            // Верхняя строка с названием и прогрессом
             StackPanel titleRow = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -71,7 +67,7 @@ namespace FinanceCalculator
 
             titleRow.Children.Add(new TextBlock
             {
-                Text = "🚗 " + render_element.Name,
+                Text = render_element.Name,
                 FontSize = 18,
                 FontWeight = FontWeights.SemiBold
             });
@@ -92,8 +88,6 @@ namespace FinanceCalculator
             };
 
             titleRow.Children.Add(progressBorder);
-
-            // Строка с суммами
             StackPanel amountsRow = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -127,7 +121,6 @@ namespace FinanceCalculator
                 Margin = new Thickness(5, 0, 0, 0)
             });
 
-            // Прогресс-бар
             ProgressBar progressBar = new ProgressBar
             {
                 Value = (double)progressPercent,
@@ -137,7 +130,6 @@ namespace FinanceCalculator
 
             progressBar.Style = (Style)FindResource("ProgressBarStyle");
 
-            // Строка с датой
             StackPanel dateRow = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -146,7 +138,7 @@ namespace FinanceCalculator
 
             dateRow.Children.Add(new TextBlock
             {
-                Text = "📅 Дедлайн:",
+                Text = "Дедлайн:",
                 Foreground = System.Windows.Media.Brushes.Gray
             });
 
@@ -166,13 +158,11 @@ namespace FinanceCalculator
                 Margin = new Thickness(5, 0, 0, 0)
             });
 
-            // Собираем левую панель
             leftPanel.Children.Add(titleRow);
             leftPanel.Children.Add(amountsRow);
             leftPanel.Children.Add(progressBar);
             leftPanel.Children.Add(dateRow);
 
-            // Правая панель с кнопками
             StackPanel rightPanel = new StackPanel
             {
                 HorizontalAlignment = HorizontalAlignment.Right,
@@ -180,7 +170,6 @@ namespace FinanceCalculator
             };
             Grid.SetColumn(rightPanel, 1);
 
-            // Собираем всё
             grid.Children.Add(leftPanel);
             grid.Children.Add(rightPanel);
             goalCard.Child = grid;
@@ -193,10 +182,23 @@ namespace FinanceCalculator
                 }
             };
 
-            // Добавляем карточку в контейнер
             GoalsContainer.Children.Add(goalCard);
         }
 
+        private void renderStatistic()
+        {
+            int goal_counts = 0;
+            int goal_success = 0;
+
+            foreach (var el in Database.Goals.ToArray())
+            {
+                goal_counts++;
+                if (el.TargetSum <= el.SumNow)
+                    goal_success++;
+            }
+            all_targets.Text = goal_counts.ToString();
+            success_targets.Text = goal_success.ToString();
+        }
         private void ChooseGoal(int goalId)
         {
             MessageBox.Show($"Редактируем цель ID: {goalId}");

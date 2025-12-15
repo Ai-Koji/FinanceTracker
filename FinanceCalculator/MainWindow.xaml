@@ -145,7 +145,7 @@
                         <StackPanel>
                             <TextBlock Text="Всего целей:" 
                                        Foreground="#666"/>
-                            <TextBlock Text="5" 
+                            <TextBlock Name="all_targets"
                                        FontSize="18" 
                                        FontWeight="Bold"/>
                         </StackPanel>
@@ -158,7 +158,7 @@
                         <StackPanel>
                             <TextBlock Text="Выполнено:" 
                                        Foreground="#666"/>
-                            <TextBlock Text="2" 
+                            <TextBlock Name="success_targets" 
                                        FontSize="18" 
                                        FontWeight="Bold"
                                        Foreground="#4CAF50"/>
