@@ -112,8 +112,10 @@
                                Foreground="#666"
                                Margin="0,0,0,5"/>
 
-                    <ComboBox Margin="0,0,0,15" SelectedIndex="0">
-                        <ComboBoxItem Content="По статусу"/>
+                    <ComboBox Margin="0,0,0,15" SelectedIndex="0"
+                              x:Name="FilterComboBox" 
+                              SelectionChanged="FilterComboBox_SelectionChanged">
+                        <ComboBoxItem>Все цели</ComboBoxItem>
                         <ComboBoxItem Content="По дате"/>
                         <ComboBoxItem Content="По сумме"/>
                     </ComboBox>

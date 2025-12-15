@@ -20,6 +20,9 @@ namespace FinanceCalculator
         private bool onlyDeadline = false;
         private bool onlySoon = false;
 
+        private bool sortByPrice = false;
+        private bool sortByDate = false;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -47,6 +50,20 @@ namespace FinanceCalculator
                 query = query.Where(g => g.Deadline.HasValue &&
                                         g.Deadline.Value.ToDateTime(TimeOnly.MinValue) <= soonDate &&
                                         g.Deadline.Value.ToDateTime(TimeOnly.MinValue) >= today);
+            }
+            if (sortByDate)
+            {
+                query = query.OrderBy(g => g.Deadline.HasValue ? 0 : 1) // Сначала с дедлайном
+                             .ThenBy(g => g.Deadline ?? DateOnly.MaxValue); // Потом по дате
+            }
+            else if (sortByPrice)
+            {
+                query = query.OrderByDescending(g => g.TargetSum);
+            }
+            else
+            {
+                // Сортировка по умолчанию (например, по ID или имени)
+                query = query.OrderBy(g => g.Id);
             }
 
             foreach (var el in query.ToArray())
@@ -239,6 +256,17 @@ namespace FinanceCalculator
         {
             onlySoon = (bool)onlySoonGoal.IsChecked;
             renderGoalList();
+        }
+
+        private void FilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            sortByDate = sortByPrice = false;
+            if (FilterComboBox.SelectedIndex == 1)
+                sortByPrice = true;
+            else if (FilterComboBox.SelectedIndex == 2)
+                sortByDate = true;
+            if (! (Database is null))
+                renderGoalList();
         }
     }
 }
