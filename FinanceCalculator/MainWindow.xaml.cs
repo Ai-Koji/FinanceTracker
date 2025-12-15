@@ -182,7 +182,7 @@ namespace FinanceCalculator
             {
                 if (e.LeftButton == MouseButtonState.Pressed)
                 {
-                    EditGoal(render_element.Id);
+                    ChooseGoal(render_element.Id);
                 }
             };
 
@@ -190,14 +190,9 @@ namespace FinanceCalculator
             GoalsContainer.Children.Add(goalCard);
         }
 
-        private void EditGoal(int goalId)
+        private void ChooseGoal(int goalId)
         {
             MessageBox.Show($"Редактируем цель ID: {goalId}");
-        }
-
-        private void ShowGoalDetails(Goal goal)
-        {
-            MessageBox.Show($"{goal.Name}\n\n{goal.Description}", "Детали цели");
         }
 
         private void NewGoal_Click(object sender, RoutedEventArgs e)
