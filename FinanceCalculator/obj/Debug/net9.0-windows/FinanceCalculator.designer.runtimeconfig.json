@@ -12,8 +12,8 @@
       }
     ],
     "additionalProbingPaths": [
-      "C:\\Users\\kiree\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\kiree\\.nuget\\packages",
+      "C:\\Users\\koji\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\koji\\.nuget\\packages",
       "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
     ],
     "configProperties": {

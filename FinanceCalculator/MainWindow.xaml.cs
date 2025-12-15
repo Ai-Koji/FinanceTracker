@@ -20,5 +20,11 @@ namespace FinanceCalculator
         {
             InitializeComponent();
         }
+
+        private void NewGoal_Click(object sender, RoutedEventArgs e)
+        {
+            AddGoalDialog win = new AddGoalDialog();
+            win.Show();
+        }
     }
 }

@@ -1,0 +1,269 @@
+﻿<Window x:Class="FinanceCalculator.AddGoalDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="Добавить финансовую цель"
+        Height="586"
+        Width="754"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Стиль для кнопок -->
+        <Style x:Key="DialogButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <!-- Стиль для текстовых полей -->
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#2196F3"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль для DatePicker -->
+        <Style TargetType="DatePicker">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <!-- Стиль для заголовков полей -->
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+    </Window.Resources>
+    <Border Background="White">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0*"/>
+                <ColumnDefinition Width="17*"/>
+                <ColumnDefinition Width="108*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Шапка диалога -->
+            <Border Grid.Row="0" 
+                    Background="#2196F3" 
+                    Padding="20,15" Grid.ColumnSpan="3" Margin="0,0,0,365" Grid.RowSpan="2">
+                <StackPanel>
+                    <TextBlock Text="🎯 Добавить финансовую цель"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock Text="Заполните информацию о вашей новой финансовой цели"
+                               FontSize="13"
+                               Foreground="#E3F2FD"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Основная форма -->
+            <ScrollViewer Grid.Row="1" 
+                          VerticalScrollBarVisibility="Auto"
+                          Padding="30" Grid.ColumnSpan="3">
+                <StackPanel>
+
+                    <!-- Название цели -->
+                    <StackPanel>
+                        <TextBlock Text="Название цели"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Name="TitleTextBox"
+                                 Text=""
+                                 MaxLength="100"/>
+                        <TextBlock Text="Дайте понятное название вашей цели"
+                                   Foreground="#666"
+                                   FontSize="12"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Сумма цели -->
+                    <StackPanel>
+                        <TextBlock Text="Общая сумма цели (₽)"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Name="TotalAmountTextBox"
+                                 Text=""/>
+                        <TextBlock Text="Сумма, которую вы планируете накопить"
+                                   Foreground="#666"
+                                   FontSize="12"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Текущие накопления -->
+                    <StackPanel>
+                        <TextBlock Text="Текущие накопления (₽)"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Name="CurrentAmountTextBox"
+                                 Text="0"/>
+                        <TextBlock Text="Сколько вы уже накопили на эту цель"
+                                   Foreground="#666"
+                                   FontSize="12"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Крайний срок -->
+                    <StackPanel>
+                        <TextBlock Text="Крайний срок достижения"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+                        <DatePicker Name="DeadlineDatePicker"
+                                    SelectedDate="{x:Static sys:DateTime.Now}"
+                                    DisplayDateStart="{x:Static sys:DateTime.Now}">
+                            <DatePicker.Resources>
+                                <Style TargetType="DatePickerTextBox">
+                                    <Setter Property="Padding" Value="10"/>
+                                </Style>
+                            </DatePicker.Resources>
+                        </DatePicker>
+                        <TextBlock Text="Дата, к которой вы планируете достичь цели"
+                                   Foreground="#666"
+                                   FontSize="12"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Описание -->
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Описание цели"
+                                       Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBlock Text=" (необязательно)"
+                                       Foreground="#666"
+                                       FontStyle="Italic"
+                                       Margin="5,0,0,5"/>
+                        </StackPanel>
+                        <TextBox Name="DescriptionTextBox"
+                                 Text=""
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 Height="80"
+                                 VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+
+                    <!-- Категория -->
+                    <StackPanel>
+                        <TextBlock Text="Категория"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+                        <ComboBox Name="CategoryComboBox"
+                                  SelectedIndex="0"
+                                  Padding="10">
+                            <ComboBoxItem Content="🚗 Автомобиль"/>
+                            <ComboBoxItem Content="🏝️ Отпуск"/>
+                            <ComboBoxItem Content="🏠 Недвижимость"/>
+                            <ComboBoxItem Content="💻 Техника"/>
+                            <ComboBoxItem Content="🎓 Образование"/>
+                            <ComboBoxItem Content="⚕️ Здоровье"/>
+                            <ComboBoxItem Content="🎁 Подарок"/>
+                            <ComboBoxItem Content="📈 Инвестиции"/>
+                            <ComboBoxItem Content="📱 Прочее"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Приоритет -->
+                    <StackPanel>
+                        <TextBlock Text="Приоритет"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+                        <StackPanel Orientation="Horizontal" 
+                                    HorizontalAlignment="Center"
+                                    Margin="0,10">
+                            <RadioButton Name="LowPriorityRadio" 
+                                         Content="Низкий" 
+                                         GroupName="Priority"
+                                         Margin="0,0,20,0"
+                                         Foreground="#4CAF50"/>
+                            <RadioButton Name="MediumPriorityRadio" 
+                                         Content="Средний" 
+                                         GroupName="Priority"
+                                         Margin="0,0,20,0"
+                                         Foreground="#FF9800"
+                                         IsChecked="True"/>
+                            <RadioButton Name="HighPriorityRadio" 
+                                         Content="Высокий" 
+                                         GroupName="Priority"
+                                         Foreground="#F44336"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Панель кнопок -->
+            <Border Grid.Row="1" 
+                    Background="#F5F5F5" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="0,1,0,0"
+                    Padding="20" Grid.ColumnSpan="3" Margin="0,365,0,0">
+                <StackPanel Orientation="Horizontal" 
+                            HorizontalAlignment="Right">
+                    <Button Name="CancelButton"
+                            Content="Отмена"
+                            Style="{StaticResource DialogButtonStyle}"
+                            Background="#F5F5F5"
+                            Foreground="#666">
+                        <Button.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetProperty="Background.Color" 
+                                                        To="#E0E0E0" 
+                                                        Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetProperty="Background.Color" 
+                                                        To="#F5F5F5" 
+                                                        Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Name="AddButton"
+                            Content="Добавить цель"
+                            Style="{StaticResource DialogButtonStyle}"
+                            Background="#2196F3"
+                            Foreground="White"
+                            FontWeight="SemiBold">
+                        <Button.Triggers>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetProperty="Background.Color" 
+                                                        To="#1976D2" 
+                                                        Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Border>
+
+</Window>

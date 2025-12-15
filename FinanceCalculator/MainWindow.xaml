@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FinanceCalculator"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="1080" Width="1920">
 
 
     <Window.Resources>
@@ -58,15 +58,20 @@
             </Style.Triggers>
         </Style>
     </Window.Resources>
-    
+
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="29*"/>
+            <ColumnDefinition Width="97*"/>
+            <ColumnDefinition Width="674*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- Верхняя панель -->
-        <Border Grid.Row="0" Background="#2196F3" Padding="20">
+        <Border Grid.Row="0" Background="#2196F3" Padding="20" Grid.ColumnSpan="3" Margin="0,0,0,333" Grid.RowSpan="2">
             <StackPanel>
                 <TextBlock Text="💰 Финансовые цели" 
                            FontSize="28" 
@@ -80,7 +85,7 @@
         </Border>
 
         <!-- Основное содержимое -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1" Grid.ColumnSpan="3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="250"/>
                 <ColumnDefinition Width="*"/>
@@ -97,7 +102,8 @@
                             Style="{StaticResource ActionButtonStyle}"
                             Height="45"
                             FontSize="16"
-                            FontWeight="SemiBold"/>
+                            FontWeight="SemiBold"
+                            Click="NewGoal_Click"/>
 
                     <Separator Margin="0,20,0,10"/>
 
