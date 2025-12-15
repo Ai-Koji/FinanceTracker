@@ -243,8 +243,10 @@ namespace FinanceCalculator
 
         private void NewGoal_Click(object sender, RoutedEventArgs e)
         {
-            AddGoalDialog win = new AddGoalDialog();
+            AddGoalDialog win = new AddGoalDialog(Database);
             win.Show();
+            renderGoalList();
+            renderStatistic();
         }
 
         private void onlyDeadlineGoal_Click(object sender, RoutedEventArgs e)

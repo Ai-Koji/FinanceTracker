@@ -69,7 +69,7 @@
                     Background="#2196F3" 
                     Padding="20,15" Grid.ColumnSpan="3" Margin="0,0,0,365" Grid.RowSpan="2">
                 <StackPanel>
-                    <TextBlock Text="🎯 Добавить финансовую цель"
+                    <TextBlock Text="Добавить финансовую цель"
                                FontSize="20"
                                FontWeight="Bold"
                                Foreground="White"/>
@@ -158,50 +158,6 @@
                                  TextWrapping="Wrap"
                                  Height="80"
                                  VerticalScrollBarVisibility="Auto"/>
-                    </StackPanel>
-
-                    <!-- Категория -->
-                    <StackPanel>
-                        <TextBlock Text="Категория"
-                                   Style="{StaticResource FieldLabelStyle}"/>
-                        <ComboBox Name="CategoryComboBox"
-                                  SelectedIndex="0"
-                                  Padding="10">
-                            <ComboBoxItem Content="🚗 Автомобиль"/>
-                            <ComboBoxItem Content="🏝️ Отпуск"/>
-                            <ComboBoxItem Content="🏠 Недвижимость"/>
-                            <ComboBoxItem Content="💻 Техника"/>
-                            <ComboBoxItem Content="🎓 Образование"/>
-                            <ComboBoxItem Content="⚕️ Здоровье"/>
-                            <ComboBoxItem Content="🎁 Подарок"/>
-                            <ComboBoxItem Content="📈 Инвестиции"/>
-                            <ComboBoxItem Content="📱 Прочее"/>
-                        </ComboBox>
-                    </StackPanel>
-
-                    <!-- Приоритет -->
-                    <StackPanel>
-                        <TextBlock Text="Приоритет"
-                                   Style="{StaticResource FieldLabelStyle}"/>
-                        <StackPanel Orientation="Horizontal" 
-                                    HorizontalAlignment="Center"
-                                    Margin="0,10">
-                            <RadioButton Name="LowPriorityRadio" 
-                                         Content="Низкий" 
-                                         GroupName="Priority"
-                                         Margin="0,0,20,0"
-                                         Foreground="#4CAF50"/>
-                            <RadioButton Name="MediumPriorityRadio" 
-                                         Content="Средний" 
-                                         GroupName="Priority"
-                                         Margin="0,0,20,0"
-                                         Foreground="#FF9800"
-                                         IsChecked="True"/>
-                            <RadioButton Name="HighPriorityRadio" 
-                                         Content="Высокий" 
-                                         GroupName="Priority"
-                                         Foreground="#F44336"/>
-                        </StackPanel>
                     </StackPanel>
 
                 </StackPanel>
