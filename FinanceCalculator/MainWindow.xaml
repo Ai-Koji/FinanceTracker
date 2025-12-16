@@ -72,16 +72,6 @@
 
         <!-- Верхняя панель -->
         <Border Grid.Row="0" Background="#2196F3" Padding="20" Grid.ColumnSpan="3" Margin="0,0,0,333" Grid.RowSpan="2">
-            <StackPanel>
-                <TextBlock Text="💰 Финансовые цели" 
-                           FontSize="28" 
-                           FontWeight="Bold" 
-                           Foreground="White"/>
-                <TextBlock Text="Планируйте и отслеживайте прогресс по достижению ваших финансовых целей" 
-                           FontSize="14" 
-                           Foreground="#E3F2FD"
-                           Margin="0,5,0,0"/>
-            </StackPanel>
         </Border>
 
         <!-- Основное содержимое -->
@@ -191,23 +181,17 @@
                     BorderThickness="1,0,0,0">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="20">
-                        <TextBlock Text="📈 Детали цели" 
-                                   FontSize="18" 
-                                   FontWeight="Bold"
-                                   Margin="0,0,0,20"/>
-
                         <!-- График прогресса -->
-                        <Border BorderBrush="#E0E0E0" 
+                        <!--<Border BorderBrush="#E0E0E0" 
                                 BorderThickness="1" 
                                 CornerRadius="8" 
                                 Padding="15"
                                 Margin="0,0,0,20">
-                            <StackPanel>
+                            <StackPanel>git 
                                 <TextBlock Text="Прогресс накоплений" 
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,10"/>
                                 <Grid Height="200">
-                                    <!-- Здесь будет график -->
                                     <Rectangle Fill="#F5F5F5" 
                                                RadiusX="8" 
                                                RadiusY="8"/>
@@ -217,7 +201,7 @@
                                                Foreground="#999"/>
                                 </Grid>
                             </StackPanel>
-                        </Border>
+                        </Border> -->
 
                         <!-- Детали цели -->
                         <Border BorderBrush="#E0E0E0" 
@@ -290,7 +274,7 @@
                                     <TextBlock Text="Текущая сумма:" 
                                                Margin="0,0,0,5"/>
                                     <TextBox Name="NewSumNow"
-                                             Text="450 000" 
+                                             Text="" 
                                              Padding="10"
                                              FontSize="14"/>
                                     <Button 

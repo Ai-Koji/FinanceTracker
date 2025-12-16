@@ -23,6 +23,8 @@ namespace FinanceCalculator
         private bool sortByPrice = false;
         private bool sortByDate = false;
 
+        private int selectedGoalId = 1;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -214,7 +216,8 @@ namespace FinanceCalculator
             {
                 if (e.LeftButton == MouseButtonState.Pressed)
                 {
-                    ChooseGoal(render_element.Id);
+                    selectedGoalId = render_element.Id;
+                    ChooseGoal();
                 }
             };
 
@@ -235,14 +238,20 @@ namespace FinanceCalculator
             all_targets.Text = goal_counts.ToString();
             success_targets.Text = goal_success.ToString();
         }
-        private void ChooseGoal(int goalId)
+        private void ChooseGoal()
         {
-            var res = Database.Goals.Where(g => g.Id == goalId).ToArray()[0];
+            renderGoalDetail();
+        }
+
+        private void renderGoalDetail()
+        {
+            var res = Database.Goals.Where(g => g.Id == selectedGoalId).ToArray()[0];
 
             GoalName.Text = res.Name;
             GoalPrice.Text = res.TargetSum.ToString();
             GoalSumNow.Text = res.SumNow.ToString();
             GoalNeed.Text = (res.TargetSum - res.SumNow).ToString();
+            NewSumNow.Text = res.SumNow.ToString();
         }
 
         private void NewGoal_Click(object sender, RoutedEventArgs e)
@@ -277,7 +286,79 @@ namespace FinanceCalculator
 
         private void SaveChange_Click(object sender, RoutedEventArgs e)
         {
+            var selectedGoal = Database.Goals.Where(g => g.Id == selectedGoalId).ToArray()[0];
 
+            try
+            {
+                if (selectedGoal == null)
+                {
+                    MessageBox.Show("Не выбрана цель для редактирования", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if (!decimal.TryParse(NewSumNow.Text, out decimal newSumNow))
+                {
+                    MessageBox.Show("Введите корректную сумму", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NewSumNow.Focus();
+                    NewSumNow.SelectAll();
+                    return;
+                }
+
+                if (newSumNow < 0)
+                {
+                    MessageBox.Show("Сумма не может быть отрицательной", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NewSumNow.Focus();
+                    NewSumNow.SelectAll();
+                    return;
+                }
+                
+                if (newSumNow > selectedGoal.TargetSum)
+                {
+                    MessageBox.Show("Текущие накопления не могут превышать целевую сумму", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NewSumNow.Focus();
+                    NewSumNow.SelectAll();
+                    return;
+                }
+
+                var goalToUpdate = Database.Goals.FirstOrDefault(g => g.Id == selectedGoal.Id);
+                if (goalToUpdate != null)
+                {
+                    decimal oldSumNow = goalToUpdate.SumNow;
+
+                    try
+                    {
+                        goalToUpdate.SumNow = newSumNow;
+
+                        Database.SaveChanges();
+
+                        selectedGoal.SumNow = newSumNow;
+
+                        renderGoalList();          // Обновляем список целей
+                        renderStatistic();         // Обновляем статистику
+                        renderGoalDetail();
+                    }
+                    catch (Exception ex)
+                    {
+                        goalToUpdate.SumNow = oldSumNow;
+                        MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка",
+                                      MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Цель не найдена в базе данных", "Ошибка",
+                                  MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка",
+                              MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
